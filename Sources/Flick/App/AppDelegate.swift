@@ -9,6 +9,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let prefs = Preferences.shared
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        if let directory = ScreenshotMode.outputDirectory {
+            ScreenshotMode.run(into: directory)
+            return
+        }
         setUpMainMenu()
         setUpStatusItem()
         HotkeyManager.shared.start()

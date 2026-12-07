@@ -388,7 +388,7 @@ private struct AppLabel: View {
                     .resizable()
                     .frame(width: 20, height: 20)
             }
-            Text(url.map { FileManager.default.displayName(atPath: $0.path) } ?? bundleID)
+            Text(url.map { $0.deletingPathExtension().lastPathComponent } ?? bundleID)
         }
     }
 }

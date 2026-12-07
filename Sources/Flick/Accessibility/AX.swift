@@ -69,7 +69,7 @@ enum AX {
 }
 
 enum Permissions {
-    static var isTrusted: Bool { AXIsProcessTrusted() }
+    static var isTrusted: Bool { ScreenshotMode.isActive || AXIsProcessTrusted() }
 
     /// Shows the system "allow accessibility" prompt if needed.
     static func prompt() {
